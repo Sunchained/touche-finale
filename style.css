@@ -59,6 +59,12 @@ body {
   color: var(--echap);
 }
 
+.barre .actif {
+  color: var(--echap);
+  border-bottom: 2px solid var(--echap);
+  padding-bottom: 6px;
+}
+
 .lien-panier {
   margin-left: auto;
 }

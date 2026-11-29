@@ -30,8 +30,12 @@ const claviers = [
 
 const parametres = new URLSearchParams(window.location.search);
 const categorieChoisie = parametres.get("categorie");
-console.log(categorieChoisie);
-
+const titreRayon = document.querySelector(".titre-rayon");
+if (categorieChoisie === null) {
+  titreRayon.textContent = "Tous nos produits";
+} else {
+  titreRayon.textContent = "Nos " + categorieChoisie.toLowerCase();
+}
 const zoneProduits = document.querySelector(".produits");
 for (const clavier of claviers) {
   if (categorieChoisie !== null && clavier.categorie !== categorieChoisie) {
@@ -75,6 +79,9 @@ for (const categorie of categories) {
   const lienMenu = document.createElement("a");
   lienMenu.textContent = categorie;
   lienMenu.href = "?categorie=" + categorie;
+  if (categorie === categorieChoisie) {
+    lienMenu.classList.add("actif");
+  }
   ligneMenu.append(lienMenu);
   zoneMenu.append(ligneMenu);
 }
