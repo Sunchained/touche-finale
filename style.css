@@ -59,6 +59,10 @@ body {
   color: var(--echap);
 }
 
+.barre h1 a {
+  font-size: 22px;
+}
+
 .barre .actif {
   color: var(--echap);
   border-bottom: 2px solid var(--echap);
