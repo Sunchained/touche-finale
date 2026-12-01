@@ -91,20 +91,25 @@ for (const produit of produits) {
   const photoProduit = document.createElement("img");
   photoProduit.classList.add("carte-photo");
   photoProduit.src = produit.image;
-  photoProduit.alt = "Clavier " + produit.nom + " vu du dessus";
   ligneProduit.append(photoProduit);
   const nomProduit = document.createElement("h3");
   nomProduit.classList.add("carte-nom");
-  nomProduit.textContent = produit.nom;
+  const lienProduit = document.createElement("a");
+  lienProduit.textContent = produit.nom;
+  lienProduit.href = "produit.html?nom=" + produit.nom;
+  nomProduit.append(lienProduit);
   ligneProduit.append(nomProduit);
   const detailsProduit = document.createElement("p");
   detailsProduit.classList.add("carte-details");
   if (produit.categorie === "Claviers") {
     detailsProduit.textContent = produit.taille + " · " + produit.switches;
+    photoProduit.alt = "Clavier " + produit.nom + " vu du dessus";
   } else if (produit.categorie === "Switches") {
     detailsProduit.textContent = produit.type + " · " + produit.force;
+    photoProduit.alt = "Switch " + produit.nom + " de près";
   } else if (produit.categorie === "Keycaps") {
     detailsProduit.textContent = produit.matiere + " · " + produit.touches;
+    photoProduit.alt = "Jeu de keycaps " + produit.nom;
   }
   ligneProduit.append(detailsProduit);
   const stockProduit = document.createElement("p");

@@ -113,6 +113,15 @@ body {
   margin-top: 0;
 }
 
+.carte-nom a {
+  color: var(--encre);
+  text-decoration: none;
+}
+
+.carte-nom a:hover {
+  color: var(--echap);
+}
+
 .carte-details {
   font-family: "IBM Plex Mono", monospace;
   font-size: 14px;
