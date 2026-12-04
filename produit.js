@@ -1,0 +1,19 @@
+const parametres = new URLSearchParams(window.location.search);
+const nomChoisi = parametres.get("nom");
+const titreFiche = document.querySelector(".fiche-nom");
+const photoFiche = document.querySelector(".fiche-photo");
+const prixFiche = document.querySelector(".fiche-prix");
+const stockFiche = document.querySelector(".fiche-stock");
+for (const produit of produits) {
+  if (produit.nom === nomChoisi) {
+    titreFiche.textContent = produit.nom;
+    photoFiche.src = produit.image;
+    photoFiche.alt = produit.nom;
+    prixFiche.textContent = produit.prix + " €";
+    if (produit.stock === 0) {
+      stockFiche.textContent = "Rupture de stock";
+    } else {
+      stockFiche.textContent = "Disponible";
+    }
+  }
+}

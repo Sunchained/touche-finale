@@ -156,7 +156,8 @@ body {
 
 @media (min-width: 1024px) {
   header,
-  #catalogue {
+  #catalogue,
+  .fiche {
     max-width: 960px;
     margin: 0 auto;
   }
@@ -164,6 +165,20 @@ body {
   .produits {
     grid-template-columns: 1fr 1fr 1fr;
   }
+
+  .fiche {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+  }
+}
+
+/* Fiche produit */
+
+.fiche-photo {
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
 }
 
 /* Moins d'animations */
