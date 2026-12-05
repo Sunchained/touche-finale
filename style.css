@@ -181,6 +181,10 @@ body {
   object-fit: cover;
 }
 
+.fiche {
+  padding-top: 40px;
+}
+
 /* Moins d'animations */
 
 @media (prefers-reduced-motion: reduce) {

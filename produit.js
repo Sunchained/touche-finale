@@ -17,3 +17,13 @@ for (const produit of produits) {
     }
   }
 }
+const categories = ["Claviers", "Switches", "Keycaps"];
+const zoneMenu = document.querySelector(".menu");
+for (const categorie of categories) {
+  const ligneMenu = document.createElement("li");
+  const lienMenu = document.createElement("a");
+  lienMenu.textContent = categorie;
+  lienMenu.href = "index.html?categorie=" + categorie;
+  ligneMenu.append(lienMenu);
+  zoneMenu.append(ligneMenu);
+}
