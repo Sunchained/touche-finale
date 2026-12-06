@@ -4,9 +4,12 @@ const titreFiche = document.querySelector(".fiche-nom");
 const photoFiche = document.querySelector(".fiche-photo");
 const prixFiche = document.querySelector(".fiche-prix");
 const stockFiche = document.querySelector(".fiche-stock");
+let categorieFiche;
+
 for (const produit of produits) {
   if (produit.nom === nomChoisi) {
     titreFiche.textContent = produit.nom;
+    categorieFiche = produit.categorie;
     photoFiche.src = produit.image;
     photoFiche.alt = produit.nom;
     prixFiche.textContent = produit.prix + " €";
@@ -24,6 +27,9 @@ for (const categorie of categories) {
   const lienMenu = document.createElement("a");
   lienMenu.textContent = categorie;
   lienMenu.href = "index.html?categorie=" + categorie;
+  if (categorie === categorieFiche) {
+    lienMenu.classList.add("actif");
+  }
   ligneMenu.append(lienMenu);
   zoneMenu.append(ligneMenu);
 }
