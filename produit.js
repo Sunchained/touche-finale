@@ -4,6 +4,9 @@ const titreFiche = document.querySelector(".fiche-nom");
 const photoFiche = document.querySelector(".fiche-photo");
 const prixFiche = document.querySelector(".fiche-prix");
 const stockFiche = document.querySelector(".fiche-stock");
+const boutonPanier = document.querySelector(".bouton-panier");
+const lienPanier = document.querySelector(".lien-panier");
+let nombreArticles = 0;
 let categorieFiche;
 
 for (const produit of produits) {
@@ -33,3 +36,10 @@ for (const categorie of categories) {
   ligneMenu.append(lienMenu);
   zoneMenu.append(ligneMenu);
 }
+
+function ajouterAuPanier() {
+  nombreArticles = nombreArticles + 1;
+  lienPanier.textContent = "Panier (" + nombreArticles + ")";
+}
+
+boutonPanier.addEventListener("click", ajouterAuPanier);
