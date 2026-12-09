@@ -175,6 +175,29 @@ body {
 
 /* Fiche produit */
 
+.bouton-panier {
+  background-color: var(--echap);
+  color: var(--bureau);
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 16px;
+  padding: 14px 28px;
+  border-radius: 10px;
+  border-style: solid;
+  border-width: 3px 6px 4px;
+  border-color: var(--echap-reflet) var(--echap-bord) var(--echap-dessous);
+  box-shadow: 0 5px 0 var(--echap-dessous);
+  cursor: pointer;
+  transition:
+    transform 0.1s,
+    box-shadow 0.1s;
+}
+
+.bouton-panier:active {
+  transform: translateY(5px);
+  box-shadow: 0 0 0 var(--echap-dessous);
+}
+
 .fiche-photo {
   width: 100%;
   aspect-ratio: 16/9;
@@ -188,7 +211,8 @@ body {
 /* Moins d'animations */
 
 @media (prefers-reduced-motion: reduce) {
-  .carte {
+  .carte,
+  .bouton-panier {
     transition: none;
   }
 }
