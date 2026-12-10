@@ -66,3 +66,7 @@ for (const categorie of categories) {
   ligneMenu.append(lienMenu);
   zoneMenu.append(ligneMenu);
 }
+
+const lienPanier = document.querySelector(".lien-panier");
+let nombreArticles = Number(localStorage.getItem("panier"));
+lienPanier.textContent = "Panier (" + nombreArticles + ")";
