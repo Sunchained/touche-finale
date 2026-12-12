@@ -198,6 +198,11 @@ body {
   box-shadow: 0 0 0 var(--echap-dessous);
 }
 
+.bouton-panier:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
 .fiche-photo {
   width: 100%;
   aspect-ratio: 16/9;

@@ -19,6 +19,8 @@ for (const produit of produits) {
     prixFiche.textContent = produit.prix + " €";
     if (produit.stock === 0) {
       stockFiche.textContent = "Rupture de stock";
+      boutonPanier.disabled = true;
+      boutonPanier.textContent = "Indisponible";
     } else {
       stockFiche.textContent = "Disponible";
     }
