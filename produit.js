@@ -4,11 +4,23 @@ const titreFiche = document.querySelector(".fiche-nom");
 const photoFiche = document.querySelector(".fiche-photo");
 const prixFiche = document.querySelector(".fiche-prix");
 const stockFiche = document.querySelector(".fiche-stock");
+const descriptionFiche = document.querySelector(".fiche-description");
+const techniqueFiche = document.querySelector(".fiche-technique");
 const boutonPanier = document.querySelector(".bouton-panier");
 const lienPanier = document.querySelector(".lien-panier");
 let nombreArticles = Number(localStorage.getItem("panier"));
 lienPanier.textContent = "Panier (" + nombreArticles + ")";
 let categorieFiche;
+function ajouterLigneTechnique(nom, valeur) {
+  const ligneTechnique = document.createElement("div");
+  const nomTechnique = document.createElement("dt");
+  const valeurTechnique = document.createElement("dd");
+  nomTechnique.textContent = nom;
+  valeurTechnique.textContent = valeur;
+  ligneTechnique.append(nomTechnique);
+  ligneTechnique.append(valeurTechnique);
+  techniqueFiche.append(ligneTechnique);
+}
 
 for (const produit of produits) {
   if (produit.nom === nomChoisi) {
@@ -17,6 +29,11 @@ for (const produit of produits) {
     photoFiche.src = produit.image;
     photoFiche.alt = produit.nom;
     prixFiche.textContent = produit.prix + " €";
+    descriptionFiche.textContent = produit.description;
+    if (produit.categorie === "Claviers") {
+      ajouterLigneTechnique("Format", produit.taille);
+      ajouterLigneTechnique("Switches", produit.switches);
+    }
     if (produit.stock === 0) {
       stockFiche.textContent = "Rupture de stock";
       boutonPanier.disabled = true;
