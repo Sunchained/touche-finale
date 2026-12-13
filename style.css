@@ -12,6 +12,8 @@
   --echap-reflet: #f29a5c;
   --echap-bord: #cf6726;
   --echap-dessous: #b5571c;
+  --trait: #34363d;
+  --gris: #9a968d;
 }
 
 /* Base de la page */
@@ -213,11 +215,59 @@ body {
   padding-top: 40px;
 }
 
+.fiche-nom {
+  font-size: 48px;
+  line-height: 1;
+  letter-spacing: -1px;
+  font-weight: 600;
+  margin: 0 0 14px;
+}
+
+.fiche-prix-ligne {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.fiche-prix {
+  margin: 0;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 28px;
+}
+
+.fiche-stock {
+  margin: 0;
+  font-size: 14px;
+  color: #8fc59a;
+}
+
 .fiche-description {
   color: #c9c3b6;
   font-size: 15px;
   line-height: 1.6;
   margin-bottom: 24px;
+}
+
+.fiche-technique {
+  border-top: 1px solid var(--trait);
+  margin: 0 0 28px;
+}
+
+.fiche-technique div {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  font-size: 14px;
+  border-bottom: 1px solid var(--trait);
+}
+
+.fiche-technique dt {
+  color: var(--gris);
+}
+
+.fiche-technique dd {
+  margin: 0;
 }
 
 /* Moins d'animations */
