@@ -10,6 +10,10 @@ const cheminFiche = document.querySelector(".fiche-chemin");
 const techniqueFiche = document.querySelector(".fiche-technique");
 const boutonPanier = document.querySelector(".bouton-panier");
 const lienPanier = document.querySelector(".lien-panier");
+const boutonMoins = document.querySelector(".quantite-moins");
+const nombreQuantite = document.querySelector(".quantite-nombre");
+const boutonPlus = document.querySelector(".quantite-plus");
+let quantite = 1;
 let nombreArticles = Number(localStorage.getItem("panier"));
 lienPanier.textContent = "Panier (" + nombreArticles + ")";
 let categorieFiche;
@@ -48,6 +52,7 @@ for (const produit of produits) {
     }
 
     if (produit.stock === 0) {
+      stockFiche.classList.add("fiche-stock-rupture");
       stockFiche.textContent = "Rupture de stock";
       boutonPanier.disabled = true;
       boutonPanier.textContent = "Indisponible";
@@ -71,9 +76,25 @@ for (const categorie of categories) {
 }
 
 function ajouterAuPanier() {
-  nombreArticles = nombreArticles + 1;
+  nombreArticles = nombreArticles + quantite;
   lienPanier.textContent = "Panier (" + nombreArticles + ")";
   localStorage.setItem("panier", nombreArticles);
 }
 
 boutonPanier.addEventListener("click", ajouterAuPanier);
+
+function augmenterQuantite() {
+  quantite = quantite + 1;
+  nombreQuantite.textContent = quantite;
+}
+
+boutonPlus.addEventListener("click", augmenterQuantite);
+
+function diminuerQuantite() {
+  if (quantite > 1) {
+    quantite = quantite - 1;
+    nombreQuantite.textContent = quantite;
+  }
+}
+
+boutonMoins.addEventListener("click", diminuerQuantite);

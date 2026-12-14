@@ -178,6 +178,37 @@ body {
 
 /* Fiche produit */
 
+.achat {
+  display: flex;
+  gap: 14px;
+  align-items: stretch;
+}
+
+.quantite {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--trait);
+  border-radius: 10px;
+}
+
+.quantite-moins,
+.quantite-plus {
+  background-color: transparent;
+  border: none;
+  color: var(--gris);
+  font-family: inherit;
+  font-size: 18px;
+  width: 40px;
+  height: 100%;
+  cursor: pointer;
+}
+
+.quantite-nombre {
+  width: 32px;
+  text-align: center;
+  font-family: "IBM Plex Mono", monospace;
+}
+
 .bouton-panier {
   background-color: var(--echap);
   color: var(--bureau);
@@ -258,6 +289,10 @@ body {
   margin: 0;
   font-size: 14px;
   color: #8fc59a;
+}
+
+.fiche-stock-rupture {
+  color: var(--gris);
 }
 
 .fiche-description {
