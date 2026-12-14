@@ -159,7 +159,8 @@ body {
 @media (min-width: 1024px) {
   header,
   #catalogue,
-  .fiche {
+  .fiche,
+  .fiche-chemin {
     max-width: 960px;
     margin: 0 auto;
   }
@@ -205,14 +206,31 @@ body {
   cursor: not-allowed;
 }
 
+.fiche-demo {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px;
+  color: var(--gris);
+  margin: 18px 0 0;
+}
+
 .fiche-photo {
   width: 100%;
   aspect-ratio: 16/9;
   object-fit: cover;
 }
 
-.fiche {
-  padding-top: 40px;
+.fiche-chemin {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 13px;
+  color: var(--gris);
+  margin: 28px auto 24px;
+}
+
+.fiche-commentaire {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 13px;
+  color: var(--gris);
+  margin: 0 0 8px;
 }
 
 .fiche-nom {
@@ -252,6 +270,8 @@ body {
 .fiche-technique {
   border-top: 1px solid var(--trait);
   margin: 0 0 28px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 14px;
 }
 
 .fiche-technique div {

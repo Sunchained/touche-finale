@@ -1,10 +1,12 @@
 const parametres = new URLSearchParams(window.location.search);
 const nomChoisi = parametres.get("nom");
+const commentaireFiche = document.querySelector(".fiche-commentaire");
 const titreFiche = document.querySelector(".fiche-nom");
 const photoFiche = document.querySelector(".fiche-photo");
 const prixFiche = document.querySelector(".fiche-prix");
 const stockFiche = document.querySelector(".fiche-stock");
 const descriptionFiche = document.querySelector(".fiche-description");
+const cheminFiche = document.querySelector(".fiche-chemin");
 const techniqueFiche = document.querySelector(".fiche-technique");
 const boutonPanier = document.querySelector(".bouton-panier");
 const lienPanier = document.querySelector(".lien-panier");
@@ -24,16 +26,27 @@ function ajouterLigneTechnique(nom, valeur) {
 
 for (const produit of produits) {
   if (produit.nom === nomChoisi) {
+    commentaireFiche.textContent = produit.commentaire;
     titreFiche.textContent = produit.nom;
     categorieFiche = produit.categorie;
     photoFiche.src = produit.image;
     photoFiche.alt = produit.nom;
     prixFiche.textContent = produit.prix + " €";
     descriptionFiche.textContent = produit.description;
+    cheminFiche.textContent = produit.categorie + " / " + produit.nom;
     if (produit.categorie === "Claviers") {
       ajouterLigneTechnique("Format", produit.taille);
       ajouterLigneTechnique("Switches", produit.switches);
+      ajouterLigneTechnique("Boîtier", produit.boitier);
+      ajouterLigneTechnique("Connexion", produit.connexion);
+    } else if (produit.categorie === "Switches") {
+      ajouterLigneTechnique("Type", produit.type);
+      ajouterLigneTechnique("Force", produit.force);
+    } else if (produit.categorie === "Keycaps") {
+      ajouterLigneTechnique("Matière", produit.matiere);
+      ajouterLigneTechnique("Touches", produit.touches);
     }
+
     if (produit.stock === 0) {
       stockFiche.textContent = "Rupture de stock";
       boutonPanier.disabled = true;
