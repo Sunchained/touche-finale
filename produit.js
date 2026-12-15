@@ -98,3 +98,36 @@ function diminuerQuantite() {
 }
 
 boutonMoins.addEventListener("click", diminuerQuantite);
+
+const zoneAussi = document.querySelector(".aussi-produits");
+
+let nombreAussi = 0;
+
+for (const produit of produits) {
+  if (produit.nom === nomChoisi) {
+    continue;
+  }
+  if (produit.categorie !== categorieFiche) {
+    continue;
+  }
+  const ligneAussi = document.createElement("li");
+  ligneAussi.textContent = produit.nom;
+  zoneAussi.append(ligneAussi);
+  nombreAussi = nombreAussi + 1;
+  if (nombreAussi === 3) {
+    break;
+  }
+}
+
+for (const produit of produits) {
+  if (produit.categorie === categorieFiche) {
+    continue;
+  }
+  const ligneAussi = document.createElement("li");
+  ligneAussi.textContent = produit.nom;
+  zoneAussi.append(ligneAussi);
+  nombreAussi = nombreAussi + 1;
+  if (nombreAussi === 3) {
+    break;
+  }
+}
