@@ -113,8 +113,23 @@ function ajouterProduitAussi(produitAussi) {
   ligneAussi.append(photoAussi);
   const nomAussi = document.createElement("h3");
   nomAussi.classList.add("carte-nom");
-  nomAussi.textContent = produitAussi.nom;
+  const lienAussi = document.createElement("a");
+  lienAussi.textContent = produitAussi.nom;
+  lienAussi.href = "produit.html?nom=" + produitAussi.nom;
+  nomAussi.append(lienAussi);
   ligneAussi.append(nomAussi);
+  const detailsAussi = document.createElement("p");
+  detailsAussi.classList.add("carte-details");
+  if (produitAussi.categorie === "Claviers") {
+    detailsAussi.textContent =
+      produitAussi.taille + " · " + produitAussi.switches;
+  } else if (produitAussi.categorie === "Switches") {
+    detailsAussi.textContent = produitAussi.type + " · " + produitAussi.force;
+  } else if (produitAussi.categorie === "Keycaps") {
+    detailsAussi.textContent =
+      produitAussi.matiere + " · " + produitAussi.touches;
+  }
+  ligneAussi.append(detailsAussi);
   const prixAussi = document.createElement("p");
   prixAussi.classList.add("carte-prix");
   prixAussi.textContent = produitAussi.prix + " €";
