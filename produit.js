@@ -103,6 +103,26 @@ const zoneAussi = document.querySelector(".aussi-produits");
 
 let nombreAussi = 0;
 
+function ajouterProduitAussi(produitAussi) {
+  const ligneAussi = document.createElement("li");
+  ligneAussi.classList.add("carte");
+  const photoAussi = document.createElement("img");
+  photoAussi.classList.add("carte-photo");
+  photoAussi.src = produitAussi.image;
+  photoAussi.alt = produitAussi.nom;
+  ligneAussi.append(photoAussi);
+  const nomAussi = document.createElement("h3");
+  nomAussi.classList.add("carte-nom");
+  nomAussi.textContent = produitAussi.nom;
+  ligneAussi.append(nomAussi);
+  const prixAussi = document.createElement("p");
+  prixAussi.classList.add("carte-prix");
+  prixAussi.textContent = produitAussi.prix + " €";
+  ligneAussi.append(prixAussi);
+  zoneAussi.append(ligneAussi);
+  nombreAussi = nombreAussi + 1;
+}
+
 for (const produit of produits) {
   if (produit.nom === nomChoisi) {
     continue;
@@ -110,10 +130,7 @@ for (const produit of produits) {
   if (produit.categorie !== categorieFiche) {
     continue;
   }
-  const ligneAussi = document.createElement("li");
-  ligneAussi.textContent = produit.nom;
-  zoneAussi.append(ligneAussi);
-  nombreAussi = nombreAussi + 1;
+  ajouterProduitAussi(produit);
   if (nombreAussi === 3) {
     break;
   }
@@ -123,10 +140,7 @@ for (const produit of produits) {
   if (produit.categorie === categorieFiche) {
     continue;
   }
-  const ligneAussi = document.createElement("li");
-  ligneAussi.textContent = produit.nom;
-  zoneAussi.append(ligneAussi);
-  nombreAussi = nombreAussi + 1;
+  ajouterProduitAussi(produit);
   if (nombreAussi === 3) {
     break;
   }

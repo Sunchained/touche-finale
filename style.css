@@ -77,7 +77,8 @@ body {
 
 /* Catalogue */
 
-.produits {
+.produits,
+.aussi-produits {
   list-style: none;
   padding: 0;
   display: grid;
@@ -149,7 +150,8 @@ body {
 /* Tablette */
 
 @media (min-width: 600px) {
-  .produits {
+  .produits,
+  .aussi-produits {
     grid-template-columns: 1fr 1fr;
   }
 }
@@ -160,12 +162,14 @@ body {
   header,
   #catalogue,
   .fiche,
-  .fiche-chemin {
+  .fiche-chemin,
+  .aussi {
     max-width: 960px;
     margin: 0 auto;
   }
 
-  .produits {
+  .produits,
+  .aussi-produits {
     grid-template-columns: 1fr 1fr 1fr;
   }
 
