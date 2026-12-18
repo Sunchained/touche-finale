@@ -1,22 +1,29 @@
+// Adresse de la page
 const parametres = new URLSearchParams(window.location.search);
 const nomChoisi = parametres.get("nom");
+
+// Barre du haut : compteur du panier
+const lienPanier = document.querySelector(".lien-panier");
+let nombreArticles = Number(localStorage.getItem("panier"));
+lienPanier.textContent = "Panier (" + nombreArticles + ")";
+
+// Fiche produit : les zones de la page
+const cheminFiche = document.querySelector(".fiche-chemin");
+const photoFiche = document.querySelector(".fiche-photo");
 const commentaireFiche = document.querySelector(".fiche-commentaire");
 const titreFiche = document.querySelector(".fiche-nom");
-const photoFiche = document.querySelector(".fiche-photo");
 const prixFiche = document.querySelector(".fiche-prix");
 const stockFiche = document.querySelector(".fiche-stock");
 const descriptionFiche = document.querySelector(".fiche-description");
-const cheminFiche = document.querySelector(".fiche-chemin");
 const techniqueFiche = document.querySelector(".fiche-technique");
-const boutonPanier = document.querySelector(".bouton-panier");
-const lienPanier = document.querySelector(".lien-panier");
 const boutonMoins = document.querySelector(".quantite-moins");
 const nombreQuantite = document.querySelector(".quantite-nombre");
 const boutonPlus = document.querySelector(".quantite-plus");
-let quantite = 1;
-let nombreArticles = Number(localStorage.getItem("panier"));
-lienPanier.textContent = "Panier (" + nombreArticles + ")";
+const boutonPanier = document.querySelector(".bouton-panier");
 let categorieFiche;
+let quantite = 1;
+
+// Fiche produit : une ligne de la fiche technique
 function ajouterLigneTechnique(nom, valeur) {
   const ligneTechnique = document.createElement("div");
   const nomTechnique = document.createElement("dt");
@@ -28,16 +35,25 @@ function ajouterLigneTechnique(nom, valeur) {
   techniqueFiche.append(ligneTechnique);
 }
 
+// Fiche produit : remplir la page
 for (const produit of produits) {
   if (produit.nom === nomChoisi) {
-    commentaireFiche.textContent = produit.commentaire;
-    titreFiche.textContent = produit.nom;
     categorieFiche = produit.categorie;
+    cheminFiche.textContent = produit.categorie + " / " + produit.nom;
     photoFiche.src = produit.image;
     photoFiche.alt = produit.nom;
+    commentaireFiche.textContent = produit.commentaire;
+    titreFiche.textContent = produit.nom;
     prixFiche.textContent = produit.prix + " €";
+    if (produit.stock === 0) {
+      stockFiche.classList.add("fiche-stock-rupture");
+      stockFiche.textContent = "Rupture de stock";
+      boutonPanier.disabled = true;
+      boutonPanier.textContent = "Indisponible";
+    } else {
+      stockFiche.textContent = "Disponible";
+    }
     descriptionFiche.textContent = produit.description;
-    cheminFiche.textContent = produit.categorie + " / " + produit.nom;
     if (produit.categorie === "Claviers") {
       ajouterLigneTechnique("Format", produit.taille);
       ajouterLigneTechnique("Switches", produit.switches);
@@ -50,17 +66,10 @@ for (const produit of produits) {
       ajouterLigneTechnique("Matière", produit.matiere);
       ajouterLigneTechnique("Touches", produit.touches);
     }
-
-    if (produit.stock === 0) {
-      stockFiche.classList.add("fiche-stock-rupture");
-      stockFiche.textContent = "Rupture de stock";
-      boutonPanier.disabled = true;
-      boutonPanier.textContent = "Indisponible";
-    } else {
-      stockFiche.textContent = "Disponible";
-    }
   }
 }
+
+// Barre du haut : menu (après la fiche, il a besoin de categorieFiche)
 const categories = ["Claviers", "Switches", "Keycaps"];
 const zoneMenu = document.querySelector(".menu");
 for (const categorie of categories) {
@@ -75,21 +84,7 @@ for (const categorie of categories) {
   zoneMenu.append(ligneMenu);
 }
 
-function ajouterAuPanier() {
-  nombreArticles = nombreArticles + quantite;
-  lienPanier.textContent = "Panier (" + nombreArticles + ")";
-  localStorage.setItem("panier", nombreArticles);
-}
-
-boutonPanier.addEventListener("click", ajouterAuPanier);
-
-function augmenterQuantite() {
-  quantite = quantite + 1;
-  nombreQuantite.textContent = quantite;
-}
-
-boutonPlus.addEventListener("click", augmenterQuantite);
-
+// Quantité : boutons − et +
 function diminuerQuantite() {
   if (quantite > 1) {
     quantite = quantite - 1;
@@ -99,6 +94,25 @@ function diminuerQuantite() {
 
 boutonMoins.addEventListener("click", diminuerQuantite);
 
+function augmenterQuantite() {
+  quantite = quantite + 1;
+  nombreQuantite.textContent = quantite;
+}
+
+boutonPlus.addEventListener("click", augmenterQuantite);
+
+// Bouton « Ajouter au panier »
+function ajouterAuPanier() {
+  nombreArticles = nombreArticles + quantite;
+  lienPanier.textContent = "Panier (" + nombreArticles + ")";
+  localStorage.setItem("panier", nombreArticles);
+  const dejaAjoutes = Number(localStorage.getItem(nomChoisi));
+  localStorage.setItem(nomChoisi, dejaAjoutes + quantite);
+}
+
+boutonPanier.addEventListener("click", ajouterAuPanier);
+
+// Vous aimerez aussi
 const zoneAussi = document.querySelector(".aussi-produits");
 
 let nombreAussi = 0;

@@ -1,11 +1,36 @@
+// Adresse de la page
 const parametres = new URLSearchParams(window.location.search);
 const categorieChoisie = parametres.get("categorie");
+
+// Barre du haut : menu
+const categories = ["Claviers", "Switches", "Keycaps"];
+const zoneMenu = document.querySelector(".menu");
+for (const categorie of categories) {
+  const ligneMenu = document.createElement("li");
+  const lienMenu = document.createElement("a");
+  lienMenu.textContent = categorie;
+  lienMenu.href = "?categorie=" + categorie;
+  if (categorie === categorieChoisie) {
+    lienMenu.classList.add("actif");
+  }
+  ligneMenu.append(lienMenu);
+  zoneMenu.append(ligneMenu);
+}
+
+// Barre du haut : compteur du panier
+const lienPanier = document.querySelector(".lien-panier");
+let nombreArticles = Number(localStorage.getItem("panier"));
+lienPanier.textContent = "Panier (" + nombreArticles + ")";
+
+// Titre du rayon
 const titreRayon = document.querySelector(".titre-rayon");
 if (categorieChoisie === null) {
   titreRayon.textContent = "Tous nos produits";
 } else {
   titreRayon.textContent = "Nos " + categorieChoisie.toLowerCase();
 }
+
+// Cartes des produits
 const zoneProduits = document.querySelector(".produits");
 for (const produit of produits) {
   if (categorieChoisie !== null && produit.categorie !== categorieChoisie) {
@@ -52,21 +77,3 @@ for (const produit of produits) {
   ligneProduit.append(prixProduit);
   zoneProduits.append(ligneProduit);
 }
-
-const categories = ["Claviers", "Switches", "Keycaps"];
-const zoneMenu = document.querySelector(".menu");
-for (const categorie of categories) {
-  const ligneMenu = document.createElement("li");
-  const lienMenu = document.createElement("a");
-  lienMenu.textContent = categorie;
-  lienMenu.href = "?categorie=" + categorie;
-  if (categorie === categorieChoisie) {
-    lienMenu.classList.add("actif");
-  }
-  ligneMenu.append(lienMenu);
-  zoneMenu.append(ligneMenu);
-}
-
-const lienPanier = document.querySelector(".lien-panier");
-let nombreArticles = Number(localStorage.getItem("panier"));
-lienPanier.textContent = "Panier (" + nombreArticles + ")";

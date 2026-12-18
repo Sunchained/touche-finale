@@ -163,7 +163,8 @@ body {
   #catalogue,
   .fiche,
   .fiche-chemin,
-  .aussi {
+  .aussi,
+  .panier {
     max-width: 960px;
     margin: 0 auto;
   }
@@ -182,83 +183,17 @@ body {
 
 /* Fiche produit */
 
-.achat {
-  display: flex;
-  gap: 14px;
-  align-items: stretch;
-}
-
-.quantite {
-  display: flex;
-  align-items: center;
-  border: 1px solid var(--trait);
-  border-radius: 10px;
-}
-
-.quantite-moins,
-.quantite-plus {
-  background-color: transparent;
-  border: none;
-  color: var(--gris);
-  font-family: inherit;
-  font-size: 18px;
-  width: 40px;
-  height: 100%;
-  cursor: pointer;
-}
-
-.quantite-nombre {
-  width: 32px;
-  text-align: center;
+.fiche-chemin {
   font-family: "IBM Plex Mono", monospace;
-}
-
-.bouton-panier {
-  background-color: var(--echap);
-  color: var(--bureau);
-  font-family: inherit;
-  font-weight: 600;
-  font-size: 16px;
-  padding: 14px 28px;
-  border-radius: 10px;
-  border-style: solid;
-  border-width: 3px 6px 4px;
-  border-color: var(--echap-reflet) var(--echap-bord) var(--echap-dessous);
-  box-shadow: 0 5px 0 var(--echap-dessous);
-  cursor: pointer;
-  transition:
-    transform 0.1s,
-    box-shadow 0.1s;
-}
-
-.bouton-panier:active {
-  transform: translateY(5px);
-  box-shadow: 0 0 0 var(--echap-dessous);
-}
-
-.bouton-panier:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-}
-
-.fiche-demo {
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--gris);
-  margin: 18px 0 0;
+  margin: 28px auto 24px;
 }
 
 .fiche-photo {
   width: 100%;
   aspect-ratio: 16/9;
   object-fit: cover;
-}
-
-.fiche-chemin {
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 13px;
-  color: var(--gris);
-  margin: 28px auto 24px;
 }
 
 .fiche-commentaire {
@@ -327,6 +262,74 @@ body {
 
 .fiche-technique dd {
   margin: 0;
+}
+
+/* Fiche produit : quantité et bouton */
+
+.achat {
+  display: flex;
+  gap: 14px;
+  align-items: stretch;
+}
+
+.quantite {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--trait);
+  border-radius: 10px;
+}
+
+.quantite-moins,
+.quantite-plus {
+  background-color: transparent;
+  border: none;
+  color: var(--gris);
+  font-family: inherit;
+  font-size: 18px;
+  width: 40px;
+  height: 100%;
+  cursor: pointer;
+}
+
+.quantite-nombre {
+  width: 32px;
+  text-align: center;
+  font-family: "IBM Plex Mono", monospace;
+}
+
+.bouton-panier {
+  background-color: var(--echap);
+  color: var(--bureau);
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 16px;
+  padding: 14px 28px;
+  border-radius: 10px;
+  border-style: solid;
+  border-width: 3px 6px 4px;
+  border-color: var(--echap-reflet) var(--echap-bord) var(--echap-dessous);
+  box-shadow: 0 5px 0 var(--echap-dessous);
+  cursor: pointer;
+  transition:
+    transform 0.1s,
+    box-shadow 0.1s;
+}
+
+.bouton-panier:active {
+  transform: translateY(5px);
+  box-shadow: 0 0 0 var(--echap-dessous);
+}
+
+.bouton-panier:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.fiche-demo {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px;
+  color: var(--gris);
+  margin: 18px 0 0;
 }
 
 /* Moins d'animations */
