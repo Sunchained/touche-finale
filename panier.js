@@ -24,6 +24,15 @@ for (const produit of produits) {
     continue;
   }
   const lignePanier = document.createElement("li");
-  lignePanier.textContent = produit.nom + " × " + quantitePanier;
+  const photoPanier = document.createElement("img");
+  photoPanier.classList.add("panier-photo");
+  photoPanier.src = produit.image;
+  lignePanier.append(photoPanier);
+  const nomPanier = document.createElement("h3");
+  nomPanier.textContent = produit.nom + " × " + quantitePanier;
+  lignePanier.append(nomPanier);
+  const prixPanier = document.createElement("p");
+  prixPanier.textContent = produit.prix * quantitePanier + " € ";
+  lignePanier.append(prixPanier);
   zonePanier.append(lignePanier);
 }
