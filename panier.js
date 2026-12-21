@@ -17,7 +17,7 @@ for (const categorie of categories) {
 
 // Lignes du panier
 const zonePanier = document.querySelector(".panier-lignes");
-
+let totalPanier = 0;
 for (const produit of produits) {
   const quantitePanier = Number(localStorage.getItem(produit.nom));
   if (quantitePanier === 0) {
@@ -35,4 +35,15 @@ for (const produit of produits) {
   prixPanier.textContent = produit.prix * quantitePanier + " € ";
   lignePanier.append(prixPanier);
   zonePanier.append(lignePanier);
+  totalPanier = totalPanier + produit.prix * quantitePanier;
+}
+const zoneTotal = document.querySelector(".panier-total");
+zoneTotal.textContent = "Total : " + totalPanier + " €";
+const zoneLivraison = document.querySelector(".panier-livraison");
+const resteLivraison = 150 - totalPanier;
+if (totalPanier >= 150) {
+  zoneLivraison.textContent = "Livraison offerte !";
+} else {
+  zoneLivraison.textContent =
+    "Plus que " + resteLivraison + " € pour la livraison offerte";
 }

@@ -344,6 +344,17 @@ body {
   gap: 20px;
 }
 
+.panier-lignes {
+  padding: 0;
+}
+
+.panier-total {
+  font-size: 24px;
+  font-weight: 600;
+  border-top: 1px solid var(--trait);
+  padding-top: 20px;
+}
+
 /* Moins d'animations */
 
 @media (prefers-reduced-motion: reduce) {
