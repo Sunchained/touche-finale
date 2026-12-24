@@ -355,6 +355,17 @@ body {
   padding-top: 20px;
 }
 
+.panier-retirer {
+  background: none;
+  border: none;
+  color: var(--gris);
+  font-size: 14px;
+  text-decoration: underline;
+  font-family: inherit;
+  cursor: pointer;
+  margin-left: auto;
+}
+
 /* Moins d'animations */
 
 @media (prefers-reduced-motion: reduce) {

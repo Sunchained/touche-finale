@@ -34,16 +34,33 @@ for (const produit of produits) {
   const prixPanier = document.createElement("p");
   prixPanier.textContent = produit.prix * quantitePanier + " € ";
   lignePanier.append(prixPanier);
+  const boutonRetirer = document.createElement("button");
+  boutonRetirer.textContent = "Retirer";
+  boutonRetirer.classList.add("panier-retirer");
+  lignePanier.append(boutonRetirer);
+  function retirerProduit() {
+    lignePanier.remove();
+    localStorage.removeItem(produit.nom);
+    nombreArticles = nombreArticles - quantitePanier;
+    lienPanier.textContent = "Panier (" + nombreArticles + ")";
+    localStorage.setItem("panier", nombreArticles);
+    totalPanier = totalPanier - produit.prix * quantitePanier;
+    afficherTotal();
+  }
+  boutonRetirer.addEventListener("click", retirerProduit);
   zonePanier.append(lignePanier);
   totalPanier = totalPanier + produit.prix * quantitePanier;
 }
-const zoneTotal = document.querySelector(".panier-total");
-zoneTotal.textContent = "Total : " + totalPanier + " €";
-const zoneLivraison = document.querySelector(".panier-livraison");
-const resteLivraison = 150 - totalPanier;
-if (totalPanier >= 150) {
-  zoneLivraison.textContent = "Livraison offerte !";
-} else {
-  zoneLivraison.textContent =
-    "Plus que " + resteLivraison + " € pour la livraison offerte";
+function afficherTotal() {
+  const zoneTotal = document.querySelector(".panier-total");
+  zoneTotal.textContent = "Total : " + totalPanier + " €";
+  const zoneLivraison = document.querySelector(".panier-livraison");
+  const resteLivraison = 150 - totalPanier;
+  if (totalPanier >= 150) {
+    zoneLivraison.textContent = "Livraison offerte !";
+  } else {
+    zoneLivraison.textContent =
+      "Plus que " + resteLivraison + " € pour la livraison offerte";
+  }
 }
+afficherTotal();
