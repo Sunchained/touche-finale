@@ -27,6 +27,7 @@ for (const produit of produits) {
   const photoPanier = document.createElement("img");
   photoPanier.classList.add("panier-photo");
   photoPanier.src = produit.image;
+  photoPanier.alt = produit.nom;
   lignePanier.append(photoPanier);
   const nomPanier = document.createElement("h3");
   nomPanier.textContent = produit.nom;
@@ -35,6 +36,7 @@ for (const produit of produits) {
   boiteQuantite.classList.add("quantite");
   const boutonMoins = document.createElement("button");
   boutonMoins.textContent = "−";
+  boutonMoins.ariaLabel = "Retirer un " + produit.nom;
   boutonMoins.classList.add("quantite-moins");
   boiteQuantite.append(boutonMoins);
   const nombrePanier = document.createElement("span");
@@ -43,11 +45,12 @@ for (const produit of produits) {
   boiteQuantite.append(nombrePanier);
   const boutonPlus = document.createElement("button");
   boutonPlus.textContent = "+";
+  boutonPlus.ariaLabel = "Ajouter un " + produit.nom;
   boutonPlus.classList.add("quantite-plus");
   boiteQuantite.append(boutonPlus);
   lignePanier.append(boiteQuantite);
   const prixPanier = document.createElement("p");
-  prixPanier.textContent = produit.prix * quantitePanier + " € ";
+  prixPanier.textContent = produit.prix * quantitePanier + " €";
   lignePanier.append(prixPanier);
   const boutonRetirer = document.createElement("button");
   boutonRetirer.textContent = "Retirer";
@@ -66,7 +69,7 @@ for (const produit of produits) {
   function augmenterPanier() {
     quantitePanier = quantitePanier + 1;
     nombrePanier.textContent = quantitePanier;
-    prixPanier.textContent = produit.prix * quantitePanier + " € ";
+    prixPanier.textContent = produit.prix * quantitePanier + " €";
     totalPanier = totalPanier + produit.prix;
     afficherTotal();
     nombreArticles = nombreArticles + 1;
@@ -79,7 +82,7 @@ for (const produit of produits) {
     if (quantitePanier > 1) {
       quantitePanier = quantitePanier - 1;
       nombrePanier.textContent = quantitePanier;
-      prixPanier.textContent = produit.prix * quantitePanier + " € ";
+      prixPanier.textContent = produit.prix * quantitePanier + " €";
       totalPanier = totalPanier - produit.prix;
       afficherTotal();
       nombreArticles = nombreArticles - 1;
@@ -98,7 +101,10 @@ function afficherTotal() {
   zoneTotal.textContent = "Total : " + totalPanier + " €";
   const zoneLivraison = document.querySelector(".panier-livraison");
   const resteLivraison = 150 - totalPanier;
-  if (totalPanier >= 150) {
+  if (totalPanier === 0) {
+    zoneTotal.textContent = "Votre panier est vide";
+    zoneLivraison.textContent = "";
+  } else if (totalPanier >= 150) {
     zoneLivraison.textContent = "Livraison offerte !";
   } else {
     zoneLivraison.textContent =

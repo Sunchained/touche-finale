@@ -342,10 +342,17 @@ body {
   display: flex;
   align-items: center;
   gap: 20px;
+  padding: 20px 0;
+  border-top: 1px solid var(--trait);
+}
+
+.panier-lignes h3 {
+  width: 120px;
 }
 
 .panier-lignes {
   padding: 0;
+  margin-bottom: 0;
 }
 
 .panier-total {
@@ -353,6 +360,7 @@ body {
   font-weight: 600;
   border-top: 1px solid var(--trait);
   padding-top: 20px;
+  margin-top: 0;
 }
 
 .panier-retirer {
