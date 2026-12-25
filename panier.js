@@ -19,7 +19,7 @@ for (const categorie of categories) {
 const zonePanier = document.querySelector(".panier-lignes");
 let totalPanier = 0;
 for (const produit of produits) {
-  const quantitePanier = Number(localStorage.getItem(produit.nom));
+  let quantitePanier = Number(localStorage.getItem(produit.nom));
   if (quantitePanier === 0) {
     continue;
   }
@@ -29,8 +29,23 @@ for (const produit of produits) {
   photoPanier.src = produit.image;
   lignePanier.append(photoPanier);
   const nomPanier = document.createElement("h3");
-  nomPanier.textContent = produit.nom + " × " + quantitePanier;
+  nomPanier.textContent = produit.nom;
   lignePanier.append(nomPanier);
+  const boiteQuantite = document.createElement("div");
+  boiteQuantite.classList.add("quantite");
+  const boutonMoins = document.createElement("button");
+  boutonMoins.textContent = "−";
+  boutonMoins.classList.add("quantite-moins");
+  boiteQuantite.append(boutonMoins);
+  const nombrePanier = document.createElement("span");
+  nombrePanier.textContent = quantitePanier;
+  nombrePanier.classList.add("quantite-nombre");
+  boiteQuantite.append(nombrePanier);
+  const boutonPlus = document.createElement("button");
+  boutonPlus.textContent = "+";
+  boutonPlus.classList.add("quantite-plus");
+  boiteQuantite.append(boutonPlus);
+  lignePanier.append(boiteQuantite);
   const prixPanier = document.createElement("p");
   prixPanier.textContent = produit.prix * quantitePanier + " € ";
   lignePanier.append(prixPanier);
@@ -48,6 +63,33 @@ for (const produit of produits) {
     afficherTotal();
   }
   boutonRetirer.addEventListener("click", retirerProduit);
+  function augmenterPanier() {
+    quantitePanier = quantitePanier + 1;
+    nombrePanier.textContent = quantitePanier;
+    prixPanier.textContent = produit.prix * quantitePanier + " € ";
+    totalPanier = totalPanier + produit.prix;
+    afficherTotal();
+    nombreArticles = nombreArticles + 1;
+    lienPanier.textContent = "Panier (" + nombreArticles + ")";
+    localStorage.setItem("panier", nombreArticles);
+    localStorage.setItem(produit.nom, quantitePanier);
+  }
+  boutonPlus.addEventListener("click", augmenterPanier);
+  function diminuerPanier() {
+    if (quantitePanier > 1) {
+      quantitePanier = quantitePanier - 1;
+      nombrePanier.textContent = quantitePanier;
+      prixPanier.textContent = produit.prix * quantitePanier + " € ";
+      totalPanier = totalPanier - produit.prix;
+      afficherTotal();
+      nombreArticles = nombreArticles - 1;
+      lienPanier.textContent = "Panier (" + nombreArticles + ")";
+      localStorage.setItem("panier", nombreArticles);
+      localStorage.setItem(produit.nom, quantitePanier);
+    }
+  }
+  boutonMoins.addEventListener("click", diminuerPanier);
+
   zonePanier.append(lignePanier);
   totalPanier = totalPanier + produit.prix * quantitePanier;
 }
