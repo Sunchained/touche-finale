@@ -30,8 +30,9 @@ body {
 
 .barre {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 48px;
+  gap: 16px 32px;
   padding: 20px 0;
   border-bottom: 1px solid #34363d;
 }
@@ -73,6 +74,10 @@ body {
 
 .lien-panier {
   margin-left: auto;
+}
+
+.barre nav {
+  order: 1;
 }
 
 /* Catalogue */
@@ -138,7 +143,7 @@ body {
 }
 
 .rupture {
-  opacity: 0.7;
+  opacity: 0.85;
 }
 
 .rupture:hover {
@@ -153,6 +158,9 @@ body {
   .produits,
   .aussi-produits {
     grid-template-columns: 1fr 1fr;
+  }
+  .barre nav {
+    order: 0;
   }
 }
 
@@ -340,6 +348,7 @@ body {
 
 .panier-lignes li {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 20px;
   padding: 20px 0;
