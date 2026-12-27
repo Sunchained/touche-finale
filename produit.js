@@ -44,6 +44,7 @@ for (const produit of produits) {
     photoFiche.alt = produit.nom;
     commentaireFiche.textContent = produit.commentaire;
     titreFiche.textContent = produit.nom;
+    document.title = produit.nom + " | Touche Finale";
     prixFiche.textContent = produit.prix + " €";
     if (produit.stock === 0) {
       stockFiche.classList.add("fiche-stock-rupture");
