@@ -111,6 +111,7 @@ body {
   display: inline-block;
   text-decoration: none;
   margin-right: 24px;
+  margin-bottom: 24px;
 }
 
 .entree-lien {
@@ -118,6 +119,7 @@ body {
   text-decoration: none;
   border-bottom: 1px solid var(--gris);
   padding-bottom: 3px;
+  white-space: nowrap;
 }
 
 /* Catalogue */
