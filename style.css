@@ -80,6 +80,46 @@ body {
   order: 1;
 }
 
+/* Entrée */
+.entree {
+  padding: 72px 0;
+}
+
+.entree-ligne {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 13px;
+  color: var(--gris);
+  margin: 0;
+}
+
+.entree-titre {
+  font-size: 56px;
+  line-height: 1.05;
+  letter-spacing: -1.5px;
+  max-width: 460px;
+  margin: 12px 0 20px;
+}
+
+.entree-texte {
+  font-size: 17px;
+  line-height: 1.6;
+  max-width: 440px;
+  margin: 0 0 30px;
+}
+
+.entree-bouton {
+  display: inline-block;
+  text-decoration: none;
+  margin-right: 24px;
+}
+
+.entree-lien {
+  color: var(--touche);
+  text-decoration: none;
+  border-bottom: 1px solid var(--gris);
+  padding-bottom: 3px;
+}
+
 /* Catalogue */
 
 .produits,
@@ -167,6 +207,7 @@ body {
 /* Grand écran */
 
 @media (min-width: 1024px) {
+  .entree,
   header,
   #catalogue,
   .fiche,
@@ -305,7 +346,8 @@ body {
   font-family: "IBM Plex Mono", monospace;
 }
 
-.bouton-panier {
+.bouton-panier,
+.entree-bouton {
   background-color: var(--echap);
   color: var(--bureau);
   font-family: inherit;
@@ -323,7 +365,8 @@ body {
     box-shadow 0.1s;
 }
 
-.bouton-panier:active {
+.bouton-panier:active,
+.entree-bouton:active {
   transform: translateY(5px);
   box-shadow: 0 0 0 var(--echap-dessous);
 }
@@ -387,7 +430,8 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .carte,
-  .bouton-panier {
+  .bouton-panier,
+  .entree-bouton {
     transition: none;
   }
 }
